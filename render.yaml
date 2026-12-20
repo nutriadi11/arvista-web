@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: arvista-studio-enquiries
+    runtime: node
+    region: singapore
+    plan: free
+    rootDir: studio
+    autoDeployTrigger: off
+    buildCommand: npm install --omit=dev --ignore-scripts && node --test render.test.cjs
+    startCommand: node render.cjs
+    healthCheckPath: /healthz
+    envVars:
+      - key: NODE_VERSION
+        value: "24"
+      - key: MONGODB_URI
+        sync: false
