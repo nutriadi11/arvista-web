@@ -28,9 +28,10 @@ nav a:not(.button):is(:hover,:focus-visible){text-decoration:none;background-siz
  :root{--ease:cubic-bezier(.19,1,.32,1)}
  .hero-copy>p,.hero-copy .actions,.policy h1,.hero:not(.brand-hero)>div{animation:rise .72s var(--ease) backwards}
  #home-title span{animation:lineIn .85s var(--ease) .07s backwards}
- #home-title span+span{animation-delay:.21s}
- .hero-copy p:not(.eyebrow){animation-delay:.32s}
- .hero-copy .actions{animation-delay:.43s}
+ #home-title span+span{animation-delay:.17s}
+ #home-title span:last-child{animation-delay:.27s}
+ .hero-copy p:not(.eyebrow){animation-delay:.37s}
+ .hero-copy .actions{animation-delay:.46s}
  .frame{animation:openFrame .75s var(--ease) backwards}
  .studio-scene{animation:drift 12s ease-in-out infinite alternate}
  .frame:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 32%,#ffedb72b,transparent 65%);animation:light 8s ease-in-out infinite alternate}
@@ -51,7 +52,7 @@ nav a:not(.button):is(:hover,:focus-visible){text-decoration:none;background-siz
  }
 }
 @media(prefers-reduced-motion:reduce){.motion-toggle{display:none}}
-@media(max-width:460px){.hero-figure figcaption{flex-wrap:wrap}.fact strong{font-size:clamp(1.2rem,6vw,1.7rem)}.fact{min-width:0}.hero-copy h1{font-size:13vw}}
+@media(max-width:460px){.hero-figure figcaption{flex-wrap:wrap}.fact strong{font-size:clamp(1.2rem,6vw,1.7rem)}.fact{min-width:0}}
 button[hidden]{display:none}
 
 @supports(animation-timeline: view()){
@@ -63,7 +64,7 @@ button[hidden]{display:none}
 }
 
 .travel{align-items:center}
-.travel h2{font-size:clamp(3.25rem,6.6vw,6.5rem);line-height:.89}
+
 .travel .eyebrow{color:var(--rust);margin:0 0 22px}
 .travel .button{margin-top:10px}
 .travel .button span{margin-left:10px}
@@ -87,7 +88,7 @@ button[hidden]{display:none}
 @media(max-width:380px){header nav .button{width:100%;text-align:center}.trip-tools button{padding:7px 10px;font-size:.61rem}}
 
 .zen{align-items:center}
-.zen h2{font-size:clamp(3.25rem,6.6vw,6.5rem)}
+
 .zen .eyebrow{color:var(--rust);margin:0 0 22px}
 .zen .button{margin-top:10px}
 .zen-stage{background:radial-gradient(ellipse at top right,#eaf2ce,transparent 75%),#bbd0a7;padding:clamp(16px,3vw,46px);container-type:inline-size}
@@ -154,4 +155,75 @@ button[hidden]{display:none}
  @supports(animation-timeline:scroll()){
    body:before{content:"";pointer-events:none;position:fixed;inset:0 0 auto;height:3px;background:var(--rust);z-index:5;transform-origin:left;animation:progress linear both;animation-timeline:scroll(root)}
  }
+}
+
+/* Studio typography and project navigation */
+.hero-copy{container-type:inline-size}
+#home-title{font-size:min(15.2cqw,6.1rem);line-height:1.01;letter-spacing:-.058em}
+#home-title span{padding-bottom:.085em;margin-bottom:-.085em}
+.brand-hero .eyebrow{display:flex;align-items:center;gap:12px}
+.brand-hero .eyebrow:before{content:"";width:30px;height:1px;background:var(--rust)}
+header .button{background:var(--leaf);border-color:var(--leaf);padding:12px 19px}
+header nav{gap:clamp(14px,2.5vw,40px)}
+header nav a:not(.button):hover{text-decoration:none}
+.text-link{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font-size:.94rem;font-weight:700;padding:8px 0;border-bottom:1px solid var(--line)}
+.text-link:hover{border-color:currentColor}
+.hero-figure figcaption{font-size:.8rem;gap:8px}
+.hero-figure i{margin:0 4px;color:var(--rust)}
+.motion-toggle{min-width:0;border:0;padding:7px;font-size:.78rem}
+.work-index{display:flex;align-items:center;justify-content:space-between;gap:22px;padding:32px 0;border-block:1px solid var(--line)}
+.work-index h2{font-size:clamp(2.1rem,3vw,3rem)}
+.work-index small{color:var(--rust);font-size:.68rem;margin-right:4px;vertical-align:top}
+.work-intro{padding:0}
+.work-intro h2{line-height:1.02}
+.work-intro p:not(.eyebrow){color:var(--muted);font-size:1.06rem;margin:22px 0}
+.work-intro .eyebrow{margin:0 0 22px;color:var(--rust)}
+#willow{align-items:center}
+.zen .actions{font-size:.9rem}
+.zen .button{margin:0}
+#package .section-title{align-items:center}
+#package .section-title p{margin-top:0}
+#package .fact-strip{border-bottom:none;margin:0}
+.package-grid{margin-top:0}
+.package-card h3{line-height:1.16}
+.form,.package-grid,.frame,.journey,.zen-stage{border-radius:6px}
+.journey{overflow:hidden}
+@media(min-width:781px){
+ .zen{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr)}
+ .zen .zen-stage{grid-column:1;grid-row:1}
+ .zen .work-intro{grid-column:2;grid-row:1}
+}
+@media(max-width:960px){
+ .work-index{align-items:start;flex-direction:column}
+ .work-index nav{gap:14px 24px}
+ .hero-copy .actions{gap:12px}
+ .hero-copy .actions .button{padding:13px}
+ .hero-copy>p:not(.eyebrow){font-size:1rem}
+ .hero-figure figcaption{font-size:.75rem}
+}
+@media(max-width:780px){
+ #home-title{font-size:min(15.4cqw,5.2rem)}
+ .brand-hero{padding-top:36px}
+ .brand-hero .eyebrow{margin-bottom:20px}
+ .work-index{gap:16px;padding:24px 0}
+ .work-index nav{gap:10px 18px}
+ .work-index nav a{font-size:.85rem}
+ .section-title h2{margin-bottom:16px}
+ .policy h1,.hero:not(.brand-hero) h1{font-size:clamp(2.5rem,10vw,4rem)}
+ .hero-figure figcaption i{margin:0 1px}
+ .fact strong{font-size:clamp(1.12rem,4vw,1.65rem)}
+}
+@media(max-width:460px){
+ header nav{gap:10px 6px}
+ .work-index small{display:none}
+ .hero-copy .text-link{font-size:.84rem;gap:5px}
+ .hero-figure figcaption{font-size:.71rem}
+ .motion-toggle{font-size:.73rem;padding:5px 0}
+ .fact+.fact{padding-left:8px}
+ .fact{padding-right:4px}
+}
+@media(prefers-reduced-motion:no-preference){
+ .text-link span{transition:transform .3s var(--ease)}
+ .text-link:is(:hover,:focus-visible) span{transform:translateY(3px)}
+ .brand-hero .eyebrow:before{transform-origin:left;animation:draw .8s var(--ease)}
 }

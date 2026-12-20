@@ -26,22 +26,23 @@
     nav{display:flex;align-items:center;flex-wrap:wrap;gap:26px}
     nav a{font-size:.93rem;text-decoration:none;font-weight:700}
     nav a:not(.button):hover{text-decoration:underline}
-    .button,button{background:var(--rust);color:white;border:1px solid var(--rust);border-radius:0;padding:14px 23px;display:inline-block;text-decoration:none;font:700 .88rem/1.4 'DM Sans',sans-serif;letter-spacing:.055em;text-transform:uppercase;cursor:pointer;transition:background .2s,color .2s}
+    .button,button{background:var(--rust);color:white;border:1px solid var(--rust);border-radius:5px;padding:14px 23px;display:inline-block;text-decoration:none;font:700 .88rem/1.4 'DM Sans',sans-serif;letter-spacing:0;text-transform:none;cursor:pointer;transition:background .2s,color .2s}
     .button:hover,button:hover{background:#90331f;border-color:#90331f}
     .button.secondary{background:transparent;color:var(--ink);border-color:var(--ink)}
     .button.secondary:hover{background:var(--ink);color:white}
     :focus-visible{outline:3px solid #a4593c;outline-offset:4px}
-    h1,h2,h3{margin:0;line-height:1.02;font-family:var(--display);font-weight:700;text-transform:uppercase;letter-spacing:-.015em}
+    h1,h2,h3{margin:0;font:400 1rem/1.04 Georgia,'Times New Roman',serif;letter-spacing:-.048em;text-wrap:balance}
+    h3{font-family:'DM Sans',sans-serif;font-weight:700;letter-spacing:-.04em}
     h1{font-size:clamp(4.6rem,8.55vw,8.6rem);line-height:.86;letter-spacing:-.028em}
-    h2{font-size:clamp(2.8rem,5vw,5.4rem);line-height:.95}
+    h2{font-size:clamp(2.5rem,4.6vw,4.5rem)}
     h3{font-size:2rem;line-height:1.02}
     p{max-width:63ch;margin:16px 0}
-    .eyebrow{font-size:.86rem;text-transform:uppercase;letter-spacing:.12em;font-weight:700;color:var(--muted)}
+    .eyebrow{font-size:.74rem;text-transform:uppercase;letter-spacing:.13em;font-weight:700;color:var(--muted)}
     .hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:55px;align-items:center;padding:64px 0}
     .brand-hero{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(30px,5vw,80px);padding:54px 0 40px;align-items:center}
     .brand-hero .eyebrow{margin:0 0 26px;color:var(--leaf)}
-    .hero-copy h1 em{color:var(--leaf);font-style:normal}
-    .hero-copy>p:not(.eyebrow){max-width:41ch;font-size:1.15rem;line-height:1.65;margin:27px 0}
+    .hero-copy h1 em{color:var(--leaf);font-style:italic}
+    .hero-copy>p:not(.eyebrow){max-width:45ch;color:var(--muted);font-size:1.06rem;line-height:1.65;margin:27px 0}
     .actions{display:flex;align-items:center;flex-wrap:wrap;gap:18px;margin-top:27px}
     .hero-figure{margin:0;position:relative;align-self:stretch;display:flex;flex-direction:column;justify-content:center}
     .hero-figure img{display:block;width:100%;height:auto;background:var(--sage)}
@@ -49,7 +50,7 @@
     .fact-strip{display:grid;grid-template-columns:repeat(3,1fr);border-block:1px solid var(--line);margin:0 0 12px}
     .fact{padding:20px 28px 22px 0}
     .fact+.fact{border-left:1px solid var(--line);padding-left:28px}
-    .fact strong{display:block;font:700 clamp(2rem,3.6vw,3.4rem)/1 var(--display);color:var(--leaf);text-transform:uppercase}
+    .fact strong{display:block;font:400 clamp(1.5rem,2.5vw,2.4rem)/1.1 Georgia,serif;letter-spacing:-.04em;color:var(--leaf)}
     .fact span{display:block;font-size:.94rem;color:var(--muted);margin-top:6px}
     .section{padding:72px 0;border-bottom:1px solid var(--line)}
     .split{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(28px,6vw,90px);align-items:start}
@@ -80,7 +81,7 @@
     .package-card{padding:30px;display:flex;flex-direction:column}
     .package-card+.package-card{border-left:1px solid var(--line)}
     .package-card.featured{background:var(--sage);border-top:5px solid var(--leaf);padding-top:25px}
-    .package-card h3{font-size:2.15rem}
+    .package-card h3{font-size:clamp(1.45rem,2.1vw,2rem)}
     .package-card p:not(.price){margin:0 0 14px}
     .package-card ul{margin:5px 0 26px;padding-left:20px}
     .package-card li+li{margin-top:9px}
@@ -120,9 +121,9 @@
     .demo-surface{background:var(--sage)}
     .demo-summary{margin-top:20px}
     .trap{position:absolute;left:-10000px}
-    @media(max-width:1020px){header,main,footer{width:calc(100% - 64px)}nav{gap:18px}.brand-hero h1{font-size:clamp(4.2rem,8.6vw,7rem)}.package-card{padding:22px}.package-card.featured{padding-top:17px}.package-card .button{font-size:.82rem;padding:13px 15px}}
-    @media(max-width:780px){header,main,footer{width:calc(100% - 40px)}header{flex-wrap:wrap;gap:15px;padding:15px 0}nav{gap:14px}.brand-hero,.hero,.split{grid-template-columns:1fr;gap:27px}.brand-hero{padding:42px 0 25px}.hero-copy>p:not(.eyebrow){margin:20px 0}.hero-copy h1{font-size:clamp(4.15rem,12vw,7rem)}.hero-figure .frame{aspect-ratio:1.4}.section{padding:48px 0}.launch-section{padding:30px 22px}.section-title{display:block}.section-title p{margin-top:16px}.package-grid{grid-template-columns:1fr}.package-card+.package-card{border-left:0;border-top:1px solid var(--line)}.package-card.featured{border-top:5px solid var(--leaf);padding-top:22px}.package-card{padding:24px}.fact{padding:15px 13px 16px 0}.fact+.fact{padding-left:13px}.fact strong{font-size:clamp(1.7rem,4.2vw,2.6rem)}.fact span{font-size:.83rem;line-height:1.35}.work-intro{padding:0}}
-    @media(max-width:460px){header{align-items:flex-start}header nav{width:100%;justify-content:space-between;gap:8px}header nav a:not(.button){font-size:.8rem}header nav{row-gap:10px}.brand img{width:38px;height:38px}.wordmark strong{font-size:1.8rem}header .button{padding:10px 11px;letter-spacing:0;font-size:.81rem}.hero-copy h1{font-size:clamp(3.75rem,13vw,5.5rem)}.hero-figure figcaption{font-size:.75rem}.actions{gap:13px}.actions .button{padding:12px 15px}.project-preview{padding:12px}.project-preview>label{font-size:.78rem;padding:10px 2px}.preview-bar{font-size:.72rem}.pane-page img{height:165px}.preview-pane{min-height:285px}.fact strong{font-size:1.7rem}.fact span{font-size:.8rem}.fact+.fact{padding-left:9px}}
+    @media(max-width:1020px){header,main,footer{width:calc(100% - 64px)}nav{gap:18px}.package-card{padding:22px}.package-card.featured{padding-top:17px}.package-card .button{font-size:.82rem;padding:13px 15px}}
+    @media(max-width:780px){header,main,footer{width:calc(100% - 40px)}header{flex-wrap:wrap;gap:15px;padding:15px 0}nav{gap:14px}.brand-hero,.hero,.split{grid-template-columns:1fr;gap:27px}.brand-hero{padding:42px 0 25px}.hero-copy>p:not(.eyebrow){margin:20px 0}.hero-figure .frame{aspect-ratio:1.4}.section{padding:48px 0}.launch-section{padding:30px 22px}.section-title{display:block}.section-title p{margin-top:16px}.package-grid{grid-template-columns:1fr}.package-card+.package-card{border-left:0;border-top:1px solid var(--line)}.package-card.featured{border-top:5px solid var(--leaf);padding-top:22px}.package-card{padding:24px}.fact{padding:15px 13px 16px 0}.fact+.fact{padding-left:13px}.fact strong{font-size:clamp(1.7rem,4.2vw,2.6rem)}.fact span{font-size:.83rem;line-height:1.35}.work-intro{padding:0}}
+    @media(max-width:460px){header{align-items:flex-start}header nav{width:100%;justify-content:space-between;gap:8px}header nav a:not(.button){font-size:.8rem}header nav{row-gap:10px}.brand img{width:38px;height:38px}.wordmark strong{font-size:1.8rem}header .button{padding:10px 11px;letter-spacing:0;font-size:.81rem}.hero-figure figcaption{font-size:.75rem}.actions{gap:13px}.actions .button{padding:12px 15px}.project-preview{padding:12px}.project-preview>label{font-size:.78rem;padding:10px 2px}.preview-bar{font-size:.72rem}.pane-page img{height:165px}.preview-pane{min-height:285px}.fact strong{font-size:1.7rem}.fact span{font-size:.8rem}.fact+.fact{padding-left:9px}}
     @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
   /* motion */</style>
 </head>
@@ -137,10 +138,10 @@
 <main>
   <section class="hero brand-hero" aria-labelledby="home-title">
     <div class="hero-copy">
-      <p class="eyebrow">Independent web studio</p>
-      <h1 id="home-title"><span>Good design.</span><span><em>Real work.</em></span></h1>
-      <p>We design and build websites for service businesses and agencies, with quote forms and booking flows that fit how your team works.</p>
-      <div class="actions"><a class="button" href="#contact">Start a project <span aria-hidden="true">↗</span></a><a class="button secondary" href="#package">View packages</a></div>
+      <p class="eyebrow">Independent web design studio</p>
+      <h1 id="home-title"><span>Websites that</span> <span>turn visits into</span> <span><em>enquiries.</em></span></h1>
+      <p>We design and build websites for service businesses and agencies. From a first look at your work to a quote request or booking, every step is easy to follow.</p>
+      <div class="actions"><a class="button" href="#contact">Start a project <span aria-hidden="true">↗</span></a><a class="text-link" href="#work">Explore our work <span aria-hidden="true">↓</span></a></div>
     </div>
     <figure class="hero-figure">
       <div class="frame">
@@ -165,19 +166,22 @@
           </svg>
         </div>
       </div>
-      <figcaption><span>Web design &amp; development</span><span>Studio concept</span><button type="button" class="motion-toggle" aria-label="Pause hero motion" hidden>Pause motion</button></figcaption>
+      <figcaption><span>Architecture website <i>·</i> Studio concept</span><button type="button" class="motion-toggle" aria-label="Pause hero motion" hidden>Pause motion</button></figcaption>
     </figure>
   </section>
-  <div class="fact-strip" aria-label="Project overview">
-    <div class="fact"><strong aria-label="From $750">From $<b data-count="750" style="display:inline-block;min-width:3ch;font:inherit;font-variant-numeric:tabular-nums">750</b></strong><span>One-time project fees in USD</span></div>
-    <div class="fact"><strong aria-label="7 business days"><b data-count="7" style="display:inline-block;min-width:1ch;font:inherit;font-variant-numeric:tabular-nums">7</b> business days</strong><span>Custom Launch target</span></div>
-    <div class="fact"><strong>Source files</strong><span>Included in your handover</span></div>
+  <div id="work" class="work-index">
+    <h2>Selected work</h2>
+    <nav aria-label="Jump to a project">
+      <a href="#satapathy"><small>01</small> Satapathy Travels</a>
+      <a href="#zenplato"><small>02</small> Zenplato</a>
+      <a href="#willow"><small>03</small> Willow</a>
+    </nav>
   </div>
-  <section class="section split travel" id="work" aria-labelledby="travel-title">
+  <section class="section split travel" id="satapathy" aria-labelledby="travel-title">
     <div class="work-intro">
-      <p class="eyebrow">Our work &nbsp; / &nbsp; Live website</p>
-      <h2 id="travel-title">Satapathy<br>Travels</h2>
-      <p>A rental website for people exploring Rourkela on their own terms. Visitors can browse self-drive cars and bikes before choosing a ride.</p>
+      <p class="eyebrow">01 &nbsp; / &nbsp; Live website</p>
+      <h2 id="travel-title">Satapathy <br>Travels</h2>
+      <p>A self-drive rental website for Rourkela. Visitors can browse cars and bikes and choose a ride for their trip.</p>
       <a class="button" href="https://www.satapathytravels.com/" target="_blank" rel="noopener noreferrer">Visit live site <span aria-hidden="true">↗</span></a>
     </div>
     <div class="journey">
@@ -229,9 +233,9 @@
   </section>
   <section class="section split zen" id="zenplato" aria-labelledby="zen-title">
     <div class="work-intro">
-      <p class="eyebrow">Our work &nbsp; / &nbsp; Nutrition &amp; wellness</p>
+      <p class="eyebrow">02 &nbsp; / &nbsp; Prototype in development</p>
       <h2 id="zen-title">Zenplato</h2>
-      <p><strong>Prototype in development.</strong> Zenplato brings meal planning, food logging and progress tracking together in one daily view.</p>
+      <p>A nutrition platform that puts meal planning, food logging and progress tracking in one daily view. Try switching meals to explore a sample plan.</p>
       <div class="actions">
         <a class="button" href="https://nutriverse-ai-qbr8.vercel.app/" target="_blank" rel="noopener noreferrer">View prototype <span aria-hidden="true">↗</span></a>
         <a href="#zen-day">Explore a sample day ↓</a>
@@ -261,9 +265,9 @@
   </section>
   <section class="section split" id="willow" aria-labelledby="work-title">
     <div class="work-intro">
-      <p class="eyebrow">Concept project · Willow Dog Training</p>
-      <h2 id="work-title">From a first impression to an enquiry.</h2>
-      <p>A website needs to do more than look good. Explore a fictional service business and see how its visitors move from discovering an offer to requesting a consultation.</p>
+      <p class="eyebrow">03 &nbsp; / &nbsp; Concept demo</p>
+      <h2 id="work-title">Willow Dog Training</h2>
+      <p>A booking demo for a fictional dog trainer. Choose a service and a preferred time, then preview the request without sending it.</p>
       <a href="/demo" class="button secondary">Try the interactive demo</a>
     </div>
     <fieldset class="project-preview">
@@ -282,7 +286,7 @@
         </div>
         <div class="preview-pane pane-form">
           <p class="eyebrow">Consultation request</p>
-          <h2>Tell us what you need.</h2>
+          <h2>Tell us about your project.</h2>
           <dl><dt>Training service</dt><dd>Leash skills</dd><dt>Preferred time</dt><dd>Weekend appointment</dd></dl>
         </div>
         <div class="preview-pane pane-done">
@@ -295,7 +299,12 @@
     </fieldset>
   </section>
   <section class="section" id="package">
-    <div class="section-title"><h2>Choose your<br>website package.</h2><p>One-time project fees in USD. We confirm the scope and price in writing before kickoff.</p></div>
+    <div class="section-title"><h2>Website packages</h2><p>One-time project fees in USD. We confirm the scope and price in writing before kickoff.</p></div>
+  <div class="fact-strip" aria-label="Project overview">
+    <div class="fact"><strong aria-label="From $750">From $<b data-count="750" style="display:inline-block;min-width:3ch;font:inherit;font-variant-numeric:tabular-nums">750</b></strong><span>Starting price in USD</span></div>
+    <div class="fact"><strong aria-label="7 business days"><b data-count="7" style="display:inline-block;min-width:1ch;font:inherit;font-variant-numeric:tabular-nums">7</b> business days</strong><span>Custom Launch target</span></div>
+    <div class="fact"><strong>Source files</strong><span>Included in your handover</span></div>
+  </div>
     <div class="package-grid">
       <article class="package-card">
         <h3>Agency Build</h3>
@@ -322,7 +331,7 @@
     <p class="muted">Custom Launch is $625 after scope approval and $625 before launch. Other payment milestones are confirmed in the quote. The quote lists any separate domain, hosting and software costs.</p>
   </section>
   <section class="section split" id="services">
-    <div><p class="eyebrow">Capabilities</p><h2>Built around<br>your business.</h2></div>
+    <div><p class="eyebrow">Capabilities</p><h2>What we do</h2></div>
     <ul class="service-list">
       <li><strong>Design and development</strong> A mobile-first layout using your brand, with page titles, descriptions and a tested customer path.</li>
       <li><strong>Forms and booking</strong> Server-side intake or an existing scheduler, with clear validation, confirmation and routing to your team.</li>
@@ -331,7 +340,7 @@
     </ul>
   </section>
   <section class="section split launch-section" id="process">
-    <div><h2>From brief<br>to launch.</h2></div>
+    <div><h2>From brief to launch</h2></div>
     <ol class="steps">
       <li>Share your current site, project goal and target date.</li>
       <li>Approve a written scope and deposit invoice.</li>
@@ -339,7 +348,7 @@
     </ol>
   </section>
   <section class="section split faq-section" aria-labelledby="questions-title">
-    <div><h2 id="questions-title">Before you start</h2></div>
+    <div><h2 id="questions-title">Common questions</h2></div>
     <div>
       <details><summary>Can you work with our existing website?</summary><p>Yes, if the platform supports the design and workflow you need. Tell us what you use today and we’ll check compatibility before you approve the quote.</p></details>
       <details><summary>Can you connect our booking tool or CRM?</summary><p>We can scope an existing scheduler, CRM or shared inbox. The quote identifies the destination, the information sent, and any third-party costs.</p></details>
@@ -348,7 +357,7 @@
   </section>
   <section class="section split" id="contact">
     <div>
-      <h2>Tell us what you need.</h2>
+      <h2>Tell us about your project.</h2>
       <p>Share your website if you have one, what you sell, and how customers contact you today.</p>
       <p><a href="mailto:arvista.official@gmail.com?subject=Arvista%20project%20call&amp;body=Hi%20Arvista%2C%20I%27d%20like%20to%20arrange%20a%20Google%20Meet%20call.%0A%0AMy%20time%20zone%20and%20two%20available%20times%3A%20">Request a Google Meet call</a></p>
       <p><a href="mailto:arvista.official@gmail.com">arvista.official@gmail.com</a></p>
