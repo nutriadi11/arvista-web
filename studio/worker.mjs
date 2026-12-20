@@ -1,4 +1,4 @@
-import { page, policyPages, logo, willow, studio, fonts } from './page.mjs';
+import { page, policyPages, logo, willow, studio, meals, fonts } from './page.mjs';
 
 function json(value, status = 200, headers = {}) {
   return Response.json(value, { status, headers: { 'Cache-Control': 'no-store', ...headers } });
@@ -10,6 +10,7 @@ export default { async fetch(request, env) {
   const asset = url.pathname === '/brand/mark.png' ? { content: logo, type: 'image/png' }
     : url.pathname === '/brand/willow.webp' ? { content: willow, type: 'image/webp' }
     : url.pathname === '/brand/studio.webp' ? { content: studio, type: 'image/webp' }
+    : url.pathname === '/brand/meals.webp' ? { content: meals, type: 'image/webp' }
     : fontName ? { content: fonts[fontName], type: 'font/woff' } : null;
   if (asset && ['GET', 'HEAD'].includes(request.method)) {
     return new Response(request.method === 'HEAD' ? null : asset.content, {
