@@ -13,3 +13,13 @@ provides direct contact. The form does not send automatic email notifications.
 For the next client, confirm scope and fee in writing and issue a company
 invoice. Confirm the company can actually receive an international payment
 before sending any checkout link. Never put payment credentials in this repo.
+
+## Vercel deployment
+
+Use studio as the project root and npm run build with output directory public.
+Set MONGODB_URI as a server-only secret. Grant the application readWrite on
+arvista_web and allow the server's outbound IP addresses in Atlas.
+GET /api/leads checks read access without returning records. POST /api/leads
+stores enquiries in arvista_web.leads. If Atlas cannot connect, the original
+studio endpoint handles the submission. Those entries stay in the original
+database and are not automatically migrated.

@@ -1,0 +1,10 @@
+{
+  "name": "arvista-web-studio",
+  "private": true,
+  "dependencies": {
+    "mongodb": "^6.20.0"
+  },
+  "scripts": {
+    "build": "node build.mjs --vercel"
+  }
+}

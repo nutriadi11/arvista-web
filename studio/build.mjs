@@ -30,3 +30,17 @@ policyPages['/demo'] = page
 const source = worker.replace("import { page, policyPages, logo, willow, studio, fonts } from './page.mjs';\n", '');
 await writeFile('dist/server/index.js', `const page = ${JSON.stringify(page)};\nconst policyPages = ${JSON.stringify(policyPages)};\nconst logo = Uint8Array.from(atob('${logoBytes.toString('base64')}'), char => char.charCodeAt(0));\nconst willow = Uint8Array.from(atob('${willowBytes.toString('base64')}'), char => char.charCodeAt(0));\nconst studio = Uint8Array.from(atob('${studioBytes.toString('base64')}'), char => char.charCodeAt(0));\nconst fonts = Object.fromEntries(Object.entries(${JSON.stringify(fonts)}).map(([key,value]) => [key, Uint8Array.from(atob(value), char => char.charCodeAt(0))]));\n${source}`);
 await writeFile('dist/server/package.json', '{"type":"module"}\n');
+
+if (process.argv.includes('--vercel')) {
+  await mkdir('public/brand', { recursive: true });
+  await writeFile('public/index.html', page);
+  for (const [path, html] of Object.entries(policyPages)) {
+    await writeFile('public' + path + '.html', html);
+  }
+  await writeFile('public/brand/mark.png', logoBytes);
+  await writeFile('public/brand/willow.webp', willowBytes);
+  await writeFile('public/brand/studio.webp', studioBytes);
+  for (const [name, data] of Object.entries(fonts)) {
+    await writeFile('public/brand/' + name + '.woff', Buffer.from(data, 'base64'));
+  }
+}

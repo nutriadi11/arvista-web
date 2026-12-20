@@ -1,3 +1,5 @@
 /dist/
 /.sites-checkout/
 /.sites-runtime/
+
+/public/
