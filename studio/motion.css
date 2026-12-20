@@ -1,5 +1,9 @@
 .hero-figure .frame{position:relative;overflow:hidden;background:var(--sage)}
-.frame img{display:block}
+.frame{aspect-ratio:1.16;display:grid;place-items:center}
+.studio-scene{position:absolute;width:114.95%;left:-8.07%;aspect-ratio:4/3;top:50%;translate:0 -50%}
+.studio-scene img{display:block}
+.draft{display:none;position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+@media(max-width:780px){.studio-scene{width:100%;left:0}}
 #home-title span{display:block}
 .hero-figure figcaption{align-items:center}
 .motion-toggle{font:700 .85rem 'DM Sans',sans-serif;text-transform:none;letter-spacing:0;background:transparent;color:var(--leaf);padding:6px 9px;border:1px solid var(--line)}
@@ -22,19 +26,20 @@ nav a:not(.button):is(:hover,:focus-visible){text-decoration:none;background-siz
  ::view-transition-old(root){animation:leave .16s ease-in both}
  ::view-transition-new(root){animation:rise .26s ease-out both}
  :root{--ease:cubic-bezier(.19,1,.32,1)}
- .hero-copy .eyebrow,.hero-copy>p,.actions,.policy h1,.hero:not(.brand-hero)>div{animation:rise .72s var(--ease) backwards}
+ .hero-copy>p,.hero-copy .actions,.policy h1,.hero:not(.brand-hero)>div{animation:rise .72s var(--ease) backwards}
  #home-title span{animation:lineIn .85s var(--ease) .07s backwards}
  #home-title span+span{animation-delay:.21s}
  .hero-copy p:not(.eyebrow){animation-delay:.32s}
- .actions{animation-delay:.43s}
- .frame{animation:openFrame 1s var(--ease) backwards}
- .frame img{animation:drift 10s ease-in-out infinite alternate}
+ .hero-copy .actions{animation-delay:.43s}
+ .frame{animation:openFrame .75s var(--ease) backwards}
+ .studio-scene{animation:drift 12s ease-in-out infinite alternate}
  .frame:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 32%,#ffedb72b,transparent 65%);animation:light 8s ease-in-out infinite alternate}
- .paused .frame img,.paused .frame:after{animation-play-state:paused}
+ .hero-figure:is(.paused,.offstage) :is(.studio-scene,.draft,.draft path),
+ .hero-figure:is(.paused,.offstage) .frame:after{animation-play-state:paused}
  .hero-figure figcaption:before{content:"";position:absolute;bottom:0;left:0;width:100%;height:2px;background:var(--rust);transform-origin:left;animation:draw 1.4s var(--ease) .25s backwards}
  .hero-figure figcaption{position:relative}
  .preview-pane,details[open] p,#status:not([hidden]),.demo-summary:not([hidden]){animation:rise .4s var(--ease)}
- .button,button,.package-card,.project-preview>label,nav a,.brand img,input,textarea,select{transition:transform .35s var(--ease),background-color .25s,background-size .35s,color .25s,box-shadow .3s,border-color .25s}
+ .button,button,.package-card,.project-preview>label,nav a,.brand img,input,textarea,select{transition:translate .3s var(--ease),transform .35s var(--ease),background-color .25s,background-size .35s,color .25s,box-shadow .3s,border-color .25s}
  .button:active,button:active{transform:scale(.96)}
  .project-preview label:active{transform:scale(.97)}
  @media(hover:hover) and (pointer:fine){
@@ -42,17 +47,17 @@ nav a:not(.button):is(:hover,:focus-visible){text-decoration:none;background-siz
  .package-card:hover{transform:translateY(-5px);box-shadow:0 14px 30px #14241e15;z-index:1}
  .brand:hover img{transform:rotate(-8deg)}
  .project-preview label:hover{border-color:white}
- .frame img{position:relative;translate:var(--x,0px) var(--y,0px);transition:translate .65s ease-out}
+ .studio-scene{translate:var(--x,0px) calc(-50% + var(--y,0px));transition:translate .55s ease-out}
  }
 }
 @media(prefers-reduced-motion:reduce){.motion-toggle{display:none}}
 @media(max-width:460px){.hero-figure figcaption{flex-wrap:wrap}.fact strong{font-size:clamp(1.2rem,6vw,1.7rem)}.fact{min-width:0}.hero-copy h1{font-size:13vw}}
 button[hidden]{display:none}
-.button,button{transition-property:transform,translate,background-color,color,border-color}
+
 @supports(animation-timeline: view()){
  @media(prefers-reduced-motion:no-preference) and (min-width:781px){
  .pane-page{overflow:hidden}
- .pane-page img{animation:pan linear both;animation-timeline:view();transform-origin:center}
+ .pane-page img{animation:pan linear both;animation-timeline:view();transform-origin:center;clip-path:inset(0)}
  @keyframes pan{from{transform:scale(1.08) translateY(-3%)}to{transform:scale(1.08) translateY(3%)}}
  }
 }
@@ -61,7 +66,7 @@ button[hidden]{display:none}
 .travel h2{font-size:clamp(3.25rem,6.6vw,6.5rem);line-height:.89}
 .travel .eyebrow{color:var(--rust);margin:0 0 22px}
 .travel .button{margin-top:10px}
-.travel .button span{display:inline-block;margin-left:10px}
+.travel .button span{margin-left:10px}
 .journey{position:relative;--ridge:#ce704e;--hill:#795553;background:#102526}
 .journey.night{--ridge:#465e82;--hill:#293d5c}
 .journey svg{display:block;width:100%;overflow:hidden}
@@ -73,11 +78,9 @@ button[hidden]{display:none}
 .trip-tools button:before{content:'☾';margin-right:6px;font-size:1rem;line-height:1}
 .night button:before{content:'☀'}
 @media(prefers-reduced-motion:no-preference){
- .journey svg *{transition:opacity .65s,fill .65s}
+ .journey .after-dark,.journey svg>path{transition:opacity .65s,fill .65s}
  .journey.running .lane{animation:drive .65s linear 5}
  .journey.running .ride{animation:cruise 3.25s ease-out}
- .travel .button span{transition:transform .25s}
- .travel .button:hover span{transform:translate(3px,-3px)}
  @keyframes drive{to{transform:translateX(-156px)}}
  @keyframes cruise{from{transform:translateX(-130px)}65%{transform:translateX(10px)}to{transform:none}}
 }
@@ -115,4 +118,40 @@ button[hidden]{display:none}
  .zen-bowl{animation:serve .55s cubic-bezier(.2,.75,.25,1)}
  .zen-meal div+div{animation:rise .4s ease-out}
  @keyframes serve{from{transform:rotate(-28deg) scale(.83);opacity:.3}}
+}
+
+/* The drawing and the photo use the same 4:3 coordinates as the source image. */
+@keyframes sketch{
+ 0%,24%{opacity:1;clip-path:inset(0 0 0 0)}
+ 34%,88%{opacity:0;clip-path:inset(0 0 0 92%)}
+ 89%{opacity:0;clip-path:inset(0)}
+ 100%{opacity:1;clip-path:inset(0)}
+}
+@keyframes trace{0%{stroke-dashoffset:1} 17%,89%{stroke-dashoffset:0}90%,100%{stroke-dashoffset:1}}
+@keyframes progress{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes spin{to{transform:rotate(1turn)}}
+.faq-section summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.faq-section summary::-webkit-details-marker{display:none}
+.faq-section summary:after{content:"";flex:none;width:16px;height:16px;background:linear-gradient(var(--rust) 0 0) center/100% 2px no-repeat,linear-gradient(var(--rust) 0 0) center/2px 100% no-repeat}
+.faq-section details[open] summary:after{transform:rotate(45deg)}
+.motion-toggle{min-width:9em;white-space:nowrap}
+.hero-figure figcaption{flex-wrap:wrap}
+.policy,.form{overflow-wrap:anywhere}
+@media(prefers-reduced-motion:no-preference){
+ .draft{display:block;animation:sketch 11s ease-in-out infinite}
+ .draft .outline,.draft .detail{stroke-dasharray:1;animation:trace 11s ease-in-out infinite}
+ .draft .detail{animation-delay:.45s;animation-fill-mode:backwards}
+ .brand-hero{position:relative;isolation:isolate}
+ .brand-hero:before{content:"";position:absolute;z-index:-1;inset:4% 1% 6% 22%;background:radial-gradient(ellipse at center,#ccdac3a8,transparent 68%);pointer-events:none;animation:rise 1.2s var(--ease)}
+ .button span[aria-hidden]{display:inline-block;transition:transform .32s var(--ease)}
+ .button:is(:hover,:focus-visible) span[aria-hidden]{transform:translate(3px,-3px)}
+ .faq-section summary:after{transition:transform .35s var(--ease)}
+ .faq-section summary,.service-list strong{transition:color .25s}
+ .faq-section summary:is(:hover,:focus-visible),.service-list li:hover strong{color:var(--rust)}
+ .form button:disabled{cursor:wait}
+ .form button:disabled:after{content:"";display:inline-block;margin-left:9px;width:.75em;height:.75em;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:spin .7s linear infinite}
+ .policy p,.demo-surface{animation:rise .5s var(--ease) .1s backwards}
+ @supports(animation-timeline:scroll()){
+   body:before{content:"";pointer-events:none;position:fixed;inset:0 0 auto;height:3px;background:var(--rust);z-index:5;transform-origin:left;animation:progress linear both;animation-timeline:scroll(root)}
+ }
 }

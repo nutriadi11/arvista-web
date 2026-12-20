@@ -44,7 +44,7 @@
     .hero-copy>p:not(.eyebrow){max-width:41ch;font-size:1.15rem;line-height:1.65;margin:27px 0}
     .actions{display:flex;align-items:center;flex-wrap:wrap;gap:18px;margin-top:27px}
     .hero-figure{margin:0;position:relative;align-self:stretch;display:flex;flex-direction:column;justify-content:center}
-    .hero-figure img{display:block;width:100%;height:auto;aspect-ratio:1.16;object-fit:cover;object-position:54% 55%;background:var(--sage)}
+    .hero-figure img{display:block;width:100%;height:auto;background:var(--sage)}
     .hero-figure figcaption{display:flex;justify-content:space-between;gap:15px;padding:10px 0;border-bottom:1px solid var(--line);font-size:.83rem;color:var(--muted)}
     .fact-strip{display:grid;grid-template-columns:repeat(3,1fr);border-block:1px solid var(--line);margin:0 0 12px}
     .fact{padding:20px 28px 22px 0}
@@ -121,7 +121,7 @@
     .demo-summary{margin-top:20px}
     .trap{position:absolute;left:-10000px}
     @media(max-width:1020px){header,main,footer{width:calc(100% - 64px)}nav{gap:18px}.brand-hero h1{font-size:clamp(4.2rem,8.6vw,7rem)}.package-card{padding:22px}.package-card.featured{padding-top:17px}.package-card .button{font-size:.82rem;padding:13px 15px}}
-    @media(max-width:780px){header,main,footer{width:calc(100% - 40px)}header{flex-wrap:wrap;gap:15px;padding:15px 0}nav{gap:14px}.brand-hero,.hero,.split{grid-template-columns:1fr;gap:27px}.brand-hero{padding:42px 0 25px}.hero-copy>p:not(.eyebrow){margin:20px 0}.hero-copy h1{font-size:clamp(4.15rem,12vw,7rem)}.hero-figure img{aspect-ratio:1.4}.section{padding:48px 0}.launch-section{padding:30px 22px}.section-title{display:block}.section-title p{margin-top:16px}.package-grid{grid-template-columns:1fr}.package-card+.package-card{border-left:0;border-top:1px solid var(--line)}.package-card.featured{border-top:5px solid var(--leaf);padding-top:22px}.package-card{padding:24px}.fact{padding:15px 13px 16px 0}.fact+.fact{padding-left:13px}.fact strong{font-size:clamp(1.7rem,4.2vw,2.6rem)}.fact span{font-size:.83rem;line-height:1.35}.work-intro{padding:0}}
+    @media(max-width:780px){header,main,footer{width:calc(100% - 40px)}header{flex-wrap:wrap;gap:15px;padding:15px 0}nav{gap:14px}.brand-hero,.hero,.split{grid-template-columns:1fr;gap:27px}.brand-hero{padding:42px 0 25px}.hero-copy>p:not(.eyebrow){margin:20px 0}.hero-copy h1{font-size:clamp(4.15rem,12vw,7rem)}.hero-figure .frame{aspect-ratio:1.4}.section{padding:48px 0}.launch-section{padding:30px 22px}.section-title{display:block}.section-title p{margin-top:16px}.package-grid{grid-template-columns:1fr}.package-card+.package-card{border-left:0;border-top:1px solid var(--line)}.package-card.featured{border-top:5px solid var(--leaf);padding-top:22px}.package-card{padding:24px}.fact{padding:15px 13px 16px 0}.fact+.fact{padding-left:13px}.fact strong{font-size:clamp(1.7rem,4.2vw,2.6rem)}.fact span{font-size:.83rem;line-height:1.35}.work-intro{padding:0}}
     @media(max-width:460px){header{align-items:flex-start}header nav{width:100%;justify-content:space-between;gap:8px}header nav a:not(.button){font-size:.8rem}header nav{row-gap:10px}.brand img{width:38px;height:38px}.wordmark strong{font-size:1.8rem}header .button{padding:10px 11px;letter-spacing:0;font-size:.81rem}.hero-copy h1{font-size:clamp(3.75rem,13vw,5.5rem)}.hero-figure figcaption{font-size:.75rem}.actions{gap:13px}.actions .button{padding:12px 15px}.project-preview{padding:12px}.project-preview>label{font-size:.78rem;padding:10px 2px}.preview-bar{font-size:.72rem}.pane-page img{height:165px}.preview-pane{min-height:285px}.fact strong{font-size:1.7rem}.fact span{font-size:.8rem}.fact+.fact{padding-left:9px}}
     @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
   /* motion */</style>
@@ -140,11 +140,32 @@
       <p class="eyebrow">Independent web studio</p>
       <h1 id="home-title"><span>Good design.</span><span><em>Real work.</em></span></h1>
       <p>We design and build websites for service businesses and agencies, with quote forms and booking flows that fit how your team works.</p>
-      <div class="actions"><a class="button" href="#contact">Start a project</a><a class="button secondary" href="#package">View packages</a></div>
+      <div class="actions"><a class="button" href="#contact">Start a project <span aria-hidden="true">↗</span></a><a class="button secondary" href="#package">View packages</a></div>
     </div>
     <figure class="hero-figure">
-      <div class="frame"><img src="/brand/studio.webp" alt="Illustrative creative workspace with an architecture website displayed on a desktop monitor" width="1200" height="900" fetchpriority="high"></div>
-      <figcaption><span>Web design &amp; development</span><span>Studio concept</span><button type="button" class="motion-toggle" hidden>Pause motion</button></figcaption>
+      <div class="frame">
+        <div class="studio-scene">
+          <img src="/brand/studio.webp" alt="Illustrative creative workspace with an architecture website displayed on a desktop monitor" width="1200" height="900" fetchpriority="high">
+          <svg class="draft" viewBox="0 0 600 450" aria-hidden="true" focusable="false">
+            <defs>
+              <clipPath id="display-area"><path d="M244 88L539 74V276L241 262Z"/></clipPath>
+              <pattern id="guides" width="15" height="15" patternUnits="userSpaceOnUse">
+                <path d="M0 15V0H15" fill="none" stroke="#d7eadf" stroke-opacity=".19"/>
+              </pattern>
+            </defs>
+            <g clip-path="url(#display-area)">
+              <path fill="#194838" d="M240 72H541V278H240z"/>
+              <path fill="url(#guides)" d="M240 72H541V278H240z"/>
+              <g fill="none" stroke="#f7f5ef" stroke-width="1.25" stroke-linejoin="round">
+                <path pathLength="1" class="outline" d="M240 262L314 125L453 190V203L424 204V250L540 255M314 125L240 154M378 155V267M378 178L453 203M378 192L424 204M378 249L424 250M378 249L340 270"/>
+                <path pathLength="1" class="detail" d="M240 108L539 95M257 97L283 96M514 87H528M514 90H528M389 195V249M400 198V249M413 201V249M378 204L424 213M423 222L468 218L488 221L539 201M437 250V272M436 127H502M436 132H489M436 137H457"/>
+                <path stroke="#e59978" stroke-dasharray="3 3" d="M314 112V267M249 155H460M366 249H539M453 172V244"/>
+              </g>
+            </g>
+          </svg>
+        </div>
+      </div>
+      <figcaption><span>Web design &amp; development</span><span>Studio concept</span><button type="button" class="motion-toggle" aria-label="Pause hero motion" hidden>Pause motion</button></figcaption>
     </figure>
   </section>
   <div class="fact-strip" aria-label="Project overview">

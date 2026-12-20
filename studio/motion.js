@@ -5,32 +5,55 @@
  if(!figure)return;
  const frame=figure.querySelector('.frame');
  const toggle=figure.querySelector('button');
- toggle.hidden=false;
+ let pointerFrame = 0;
  function reset(){
+   cancelAnimationFrame(pointerFrame);
+   pointerFrame = 0;
    frame.style.removeProperty('--x');
    frame.style.removeProperty('--y');
  }
- toggle.onclick=()=>{
-   const paused=figure.classList.toggle('paused');
-   toggle.textContent=paused?'Play motion':'Pause motion';
+ function syncControl(){
+   const paused = figure.classList.contains('paused');
+   toggle.hidden = reduced.matches;
+   toggle.textContent = paused ? 'Play motion' : 'Pause motion';
+   toggle.setAttribute('aria-label', paused ? 'Play hero motion' : 'Pause hero motion');
    reset();
+ }
+ syncControl();
+ toggle.onclick = () => {
+   figure.classList.toggle('paused');
+   syncControl();
  };
- frame.onpointermove=e=>{
-   if(reduced.matches||!fine.matches||figure.classList.contains('paused'))return;
-   const r=frame.getBoundingClientRect();
-   frame.style.setProperty('--x',((e.clientX-r.left)/r.width-.5)*-10+'px');
-   frame.style.setProperty('--y',((e.clientY-r.top)/r.height-.5)*-8+'px');
+ frame.onpointermove = event => {
+   if (reduced.matches || !fine.matches || figure.matches('.paused,.offstage')) return;
+   cancelAnimationFrame(pointerFrame);
+   pointerFrame = requestAnimationFrame(() => {
+     const r = frame.getBoundingClientRect();
+     frame.style.setProperty('--x', ((event.clientX-r.left)/r.width-.5)*-12+'px');
+     frame.style.setProperty('--y', ((event.clientY-r.top)/r.height-.5)*-10+'px');
+   });
  };
- frame.onpointerleave=reset;
- if(!window.IntersectionObserver||!Element.prototype.animate)return;
- const active=new Set();
+ frame.onpointerleave = reset;
+ const active = new Set();
+ reduced.addEventListener('change', () => {
+   syncControl();
+   for (const a of active) a.cancel();
+ });
+ if (!window.IntersectionObserver) return;
+ const visibility = new IntersectionObserver(([entry]) => {
+   figure.classList.toggle('offstage', !entry.isIntersecting);
+   if (!entry.isIntersecting) reset();
+ });
+ visibility.observe(figure);
+ if (!Element.prototype.animate) return;
  const observer=new IntersectionObserver(entries=>{
    for(const {target:el,isIntersecting} of entries){
      if(!isIntersecting)continue;
      observer.unobserve(el);
      if(reduced.matches||el.matches(':focus-within'))continue;
-     const delay=el.matches('.fact,.package-card')?[...el.parentElement.children].indexOf(el)*85:0;
-     const a=el.animate([{opacity:0,transform:'translateY(24px) scale(.99)'},{opacity:1,transform:'none'}],{duration:620,delay,easing:'cubic-bezier(.2,.75,.25,1)',fill:'backwards'});
+     const index = [...el.parentElement.children].indexOf(el);
+     const delay = el.matches('.fact,.package-card,li') ? Math.min(index,3)*75 : 0;
+     const a=el.animate([{opacity:0,translate:'0 20px',scale:'.985'},{opacity:1,translate:'0 0',scale:'1'}],{duration:540,delay,easing:'cubic-bezier(.2,.75,.25,1)',fill:'backwards'});
      active.add(a);
      a.onfinish=a.oncancel=()=>active.delete(a);
      const n=el.querySelector('[data-count]');
@@ -38,15 +61,16 @@
        const end=Number(n.dataset.count), start=performance.now();
        function tick(now){
          const t=reduced.matches?1:Math.min(1,Math.max(0,(now-start-delay)/650));
-         n.textContent=Math.round(end*(1-(1-t)**3));
+         const value = String(Math.round(end*(1-(1-t)**3)));
+         if (value !== n.textContent) n.textContent = value;
          if(t<1)requestAnimationFrame(tick);
        }
        requestAnimationFrame(tick);
      }
    }
  },{threshold:0});
- document.querySelectorAll('.fact,.section>div:not(.package-grid),.package-card,.service-list li,.steps li,.project-preview').forEach(el=>observer.observe(el));
- reduced.onchange=()=>{reset();for(const a of active)a.cancel()};
+ document.querySelectorAll('.fact,.section>div:not(.package-grid),.package-card,.service-list li,.steps li,.project-preview,#lead').forEach(el=>observer.observe(el));
+
  document.addEventListener('focusin',e=>{for(const a of active)if(a.effect.target.contains(e.target))a.cancel()});
 })();
 
@@ -55,8 +79,10 @@
  if (!scene) return;
  const switcher = scene.querySelector('button');
  switcher.hidden = false;
+ const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+ reduced.addEventListener('change', () => scene.classList.remove('running'));
  function play() {
-   scene.classList.add('running');
+   if (!reduced.matches) scene.classList.add('running');
  }
  scene.addEventListener('animationend', event => {
    if (event.animationName === 'cruise') scene.classList.remove('running');
@@ -68,7 +94,7 @@
  };
  if ('IntersectionObserver' in window) {
    const observer = new IntersectionObserver(([entry]) => {
-     if (!entry.isIntersecting) return;
+     if (entry.intersectionRatio < .4) return;
      observer.disconnect();
      play();
    }, { threshold: .4 });
