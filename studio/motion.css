@@ -82,3 +82,37 @@ button[hidden]{display:none}
  @keyframes cruise{from{transform:translateX(-130px)}65%{transform:translateX(10px)}to{transform:none}}
 }
 @media(max-width:380px){header nav .button{width:100%;text-align:center}.trip-tools button{padding:7px 10px;font-size:.61rem}}
+
+.zen{align-items:center}
+.zen h2{font-size:clamp(3.25rem,6.6vw,6.5rem)}
+.zen .eyebrow{color:var(--rust);margin:0 0 22px}
+.zen .button{margin-top:10px}
+.zen-stage{background:radial-gradient(ellipse at top right,#eaf2ce,transparent 75%),#bbd0a7;padding:clamp(16px,3vw,46px);container-type:inline-size}
+.zen-day{min-width:0;margin:0;border:0;padding:6%;border-radius:22px;background:#fffdf4;box-shadow:0 14px 28px #193a2220;display:grid;grid-template-columns:repeat(3,1fr);align-items:center;position:relative;color:#223f29}
+.zen-day legend{float:left;grid-column:1/-1;font:700 clamp(1.5rem,6cqw,2.3rem)/1.1 Georgia,serif;letter-spacing:-.055em;padding:0}
+.zen-day p{grid-column:1/-1;font-size:.85rem;margin:4px 0 18px}
+.zen-day input{position:absolute;padding:0;pointer-events:none;opacity:0;width:1px;height:1px}
+.zen-day label{margin:0;cursor:pointer;background:#edf1df;padding:11px 1px;text-align:center;font-size:clamp(.7rem,3cqw,.93rem);border-radius:25px;transition:background .25s,color .25s}
+.zen-day label:hover{background:#dee9c4}
+.zen-day input:checked+label{color:white;background:#264b33}
+.zen-day input:focus-visible+label{outline:3px solid var(--rust);outline-offset:2px}
+.zen-meal{display:none;grid-column:1/-1;grid-template-columns:40% 1fr;gap:7%;align-items:center;min-height:clamp(165px,39cqw,230px);padding-top:6%;font-size:clamp(.8rem,3cqw,1rem);line-height:1.5}
+#zen-am:checked~.zen-am,#zen-noon:checked~.zen-noon,#zen-pm:checked~.zen-pm{display:grid}
+.zen-meal small{letter-spacing:.1em;color:#86512a;font-weight:bold}
+.zen-meal strong{display:block;font:normal clamp(1.25rem,5.2cqw,2rem)/1.1 Georgia,serif;letter-spacing:-.04em;margin:6px 0 10px}
+.zen-bowl{aspect-ratio:1;border-radius:50%;border:1.6cqw solid white;box-shadow:0 8px 15px #483a2133,inset 4px 4px 12px #51361538;position:relative;overflow:hidden}
+.zen-am .zen-bowl{background:radial-gradient(ellipse at center,#c99968 21%,transparent 26%) 0 0/11% 7%,#ebd5ae}
+.zen-noon .zen-bowl{background:radial-gradient(ellipse,#b46e35 22%,transparent 26%) 0 0/8% 6%,#efd9b5}
+.zen-pm .zen-bowl{background:repeating-radial-gradient(ellipse at 60% 50%,#dc7329 0 11%,#f8b357 12% 15%,#fff0c6 16% 17%,#ed9136 18% 24%)}
+.zen-bowl:before,.zen-bowl:after{content:'';position:absolute;inset:0}
+.zen-am .zen-bowl:before{background:radial-gradient(circle,#bb873e 4%,#ffedaa 9% 56%,#e2bd76 59% 65%,transparent 67%) 50% 50%/48% 31%;transform:rotate(-32deg) translateX(-40%)}
+.zen-am .zen-bowl:after{background:radial-gradient(circle at 49% 46%,#232346 10%,#7777ac 13%,#26294e 54%,transparent 57%) 0 0/26% 22%;transform:translate(48%,-20%) rotate(24deg)}
+.zen-noon .zen-bowl:before{background:radial-gradient(circle,#f4f7b9 6%,#bbdd80 15% 52%,#448539 54% 65%,transparent 68%) 0 0/38% 32%;transform:translate(-44%,20%) rotate(-15deg)}
+.zen-noon .zen-bowl:after{background:radial-gradient(circle,#ed7f43 6%,#d94525 12% 59%,transparent 61%) 0 0/32% 30%;transform:translate(40%,-22%) rotate(34deg)}
+.zen-pm .zen-bowl:after{inset:38% 45%;background:#497936;border-radius:100% 0;transform:rotate(36deg);box-shadow:12px 6px #638636,-10px 4px #375c26}
+@container(max-width:360px){.zen-meal{grid-template-columns:1fr;text-align:center;gap:12px;min-height:260px}.zen-bowl{width:110px;margin:auto}}
+@media(prefers-reduced-motion:no-preference){
+ .zen-bowl{animation:serve .55s cubic-bezier(.2,.75,.25,1)}
+ .zen-meal div+div{animation:rise .4s ease-out}
+ @keyframes serve{from{transform:rotate(-28deg) scale(.83);opacity:.3}}
+}
