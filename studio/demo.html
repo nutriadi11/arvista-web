@@ -1,0 +1,47 @@
+<main>
+<section class="hero">
+  <div>
+    <p class="eyebrow">Interactive demo · Fictional business</p>
+    <h1>Willow Dog Training</h1>
+    <p>Private, one-on-one training for puppies and adult dogs. Choose what you’d like help with to preview the consultation request.</p>
+    <p class="muted">Try it with the sample choices below. The demo keeps your selections in this browser session and sends no request.</p>
+  </div>
+  <form id="quote-demo" class="form demo-surface">
+    <h2 style="font-size:2rem;letter-spacing:-.03em;margin-bottom:20px">Request a consultation</h2>
+    <label>What would you like help with?
+      <select name="service" required>
+        <option value="">Choose a service</option>
+        <option>Puppy foundations</option>
+        <option>Leash skills</option>
+        <option>Private behavior consultation</option>
+      </select>
+    </label>
+    <label>Preferred appointment
+      <select name="time" required>
+        <option value="">Choose a time window</option>
+        <option>Weekday mornings</option>
+        <option>Weekday evenings</option>
+        <option>Weekend appointment</option>
+      </select>
+    </label>
+    <button type="submit">Preview request</button>
+    <p class="demo-summary" id="demo-summary" role="status" hidden></p>
+  </form>
+</section>
+<section class="section split">
+  <div><h2>Want this for your business?</h2></div>
+  <div><p>Tell us what customers need to submit and where your team should receive it. We’ll confirm the workflow in your project quote.</p><a class="button" href="/#contact">Request a project quote</a></div>
+</section>
+<script>
+const demoForm = document.getElementById('quote-demo');
+const demoSummary = document.getElementById('demo-summary');
+demoForm.addEventListener('submit', (event) => {
+  event.preventDefault();
+  const fields = new FormData(demoForm);
+  demoSummary.textContent = 'Demo complete. Service: ' + fields.get('service') +
+    '. Preferred time: ' + fields.get('time') + '. Your choices were not sent.';
+  demoSummary.hidden = false;
+});
+demoForm.addEventListener('change', () => { demoSummary.hidden = true; });
+</script>
+</main>

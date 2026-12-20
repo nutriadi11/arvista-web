@@ -1,0 +1,58 @@
+.hero-figure .frame{position:relative;overflow:hidden;background:var(--sage)}
+.frame img{display:block}
+#home-title span{display:block}
+.hero-figure figcaption{align-items:center}
+.motion-toggle{font:700 .85rem 'DM Sans',sans-serif;text-transform:none;letter-spacing:0;background:transparent;color:var(--leaf);padding:6px 9px;border:1px solid var(--line)}
+.motion-toggle:hover{color:white;background:var(--leaf)}
+.motion-toggle:before{content:"Ⅱ";margin-right:7px}
+.paused .motion-toggle:before{content:"▶"}
+nav a:not(.button){background:linear-gradient(var(--rust),var(--rust)) left bottom/0 2px no-repeat}
+nav a:not(.button):is(:hover,:focus-visible){text-decoration:none;background-size:100% 2px}
+.form :is(input,textarea,select):focus{border-color:var(--leaf);background:#fafcf7}
+.package-card:focus-within{box-shadow:inset 0 0 0 2px var(--leaf)}
+@keyframes rise{from{opacity:0;transform:translateY(22px) scale(.985)}}
+@keyframes lineIn{from{clip-path:inset(100% 0 0);transform:translateY(32%)}to{clip-path:inset(-10% 0 -10%);transform:none}}
+@keyframes openFrame{from{clip-path:inset(0 0 100%)}to{clip-path:inset(0)}}
+@keyframes drift{from{transform:scale(1.045)}to{transform:scale(1.13) translate(-1.4%,1%)}}
+@keyframes light{from{transform:translateX(-50%)}to{transform:translateX(50%)}}
+@keyframes draw{from{transform:scaleX(0)}}
+@keyframes leave{to{opacity:0;transform:translateY(-7px)}}
+@media(prefers-reduced-motion:no-preference){
+ @view-transition{navigation:auto}
+ ::view-transition-old(root){animation:leave .16s ease-in both}
+ ::view-transition-new(root){animation:rise .26s ease-out both}
+ :root{--ease:cubic-bezier(.19,1,.32,1)}
+ .hero-copy .eyebrow,.hero-copy>p,.actions,.policy h1,.hero:not(.brand-hero)>div{animation:rise .72s var(--ease) backwards}
+ #home-title span{animation:lineIn .85s var(--ease) .07s backwards}
+ #home-title span+span{animation-delay:.21s}
+ .hero-copy p:not(.eyebrow){animation-delay:.32s}
+ .actions{animation-delay:.43s}
+ .frame{animation:openFrame 1s var(--ease) backwards}
+ .frame img{animation:drift 10s ease-in-out infinite alternate}
+ .frame:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 32%,#ffedb72b,transparent 65%);animation:light 8s ease-in-out infinite alternate}
+ .paused .frame img,.paused .frame:after{animation-play-state:paused}
+ .hero-figure figcaption:before{content:"";position:absolute;bottom:0;left:0;width:100%;height:2px;background:var(--rust);transform-origin:left;animation:draw 1.4s var(--ease) .25s backwards}
+ .hero-figure figcaption{position:relative}
+ .preview-pane,details[open] p,#status:not([hidden]),.demo-summary:not([hidden]){animation:rise .4s var(--ease)}
+ .button,button,.package-card,.project-preview>label,nav a,.brand img,input,textarea,select{transition:transform .35s var(--ease),background-color .25s,background-size .35s,color .25s,box-shadow .3s,border-color .25s}
+ .button:active,button:active{transform:scale(.96)}
+ .project-preview label:active{transform:scale(.97)}
+ @media(hover:hover) and (pointer:fine){
+ .button:hover,button:hover{translate:0 -2px}
+ .package-card:hover{transform:translateY(-5px);box-shadow:0 14px 30px #14241e15;z-index:1}
+ .brand:hover img{transform:rotate(-8deg)}
+ .project-preview label:hover{border-color:white}
+ .frame img{position:relative;translate:var(--x,0px) var(--y,0px);transition:translate .65s ease-out}
+ }
+}
+@media(prefers-reduced-motion:reduce){.motion-toggle{display:none}}
+@media(max-width:460px){.hero-figure figcaption{flex-wrap:wrap}.fact strong{font-size:clamp(1.2rem,6vw,1.7rem)}.fact{min-width:0}.hero-copy h1{font-size:13vw}}
+button[hidden]{display:none}
+.button,button{transition-property:transform,translate,background-color,color,border-color}
+@supports(animation-timeline: view()){
+ @media(prefers-reduced-motion:no-preference) and (min-width:781px){
+ .pane-page{overflow:hidden}
+ .pane-page img{animation:pan linear both;animation-timeline:view();transform-origin:center}
+ @keyframes pan{from{transform:scale(1.08) translateY(-3%)}to{transform:scale(1.08) translateY(3%)}}
+ }
+}

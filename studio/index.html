@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Arvista designs and builds custom websites, quote forms and booking workflows for service businesses and digital agencies.">
+  <meta name="theme-color" content="#f7f5ef">
+  <link rel="icon" type="image/png" href="/brand/mark.png">
+  <title>Arvista Web Studio | Websites and quote forms</title>
+  <style>
+    @font-face{font-family:Barlow;src:url('/brand/display.woff') format('woff');font-style:normal;font-weight:700;font-display:swap}
+    @font-face{font-family:DM Sans;src:url('/brand/body.woff') format('woff');font-style:normal;font-weight:400;font-display:swap}
+    @font-face{font-family:DM Sans;src:url('/brand/body-bold.woff') format('woff');font-style:normal;font-weight:700;font-display:swap}
+    :root{--ink:#14241e;--leaf:#194838;--paper:#f7f5ef;--white:#fffefa;--line:#c8cec2;--sage:#e7ece1;--rust:#b8462d;--muted:#52615a;--display:Barlow,'Arial Narrow',sans-serif}
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth;scroll-padding-top:100px}
+    body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.65 'DM Sans',Arial,sans-serif}
+    a{color:inherit;text-underline-offset:4px}
+    header,main,footer{width:min(1250px,calc(100% - 96px));margin:auto}
+    header{display:flex;justify-content:space-between;align-items:center;gap:24px;padding:20px 0;min-height:83px;border-bottom:1px solid var(--line)}
+    .brand{display:inline-flex;align-items:center;gap:10px;text-decoration:none;flex-shrink:0}
+    .brand img{width:44px;height:44px;border-radius:9px}
+    .wordmark{display:grid;line-height:1}
+    .wordmark strong{font:2rem/.95 Georgia,serif;letter-spacing:-.055em}
+    .wordmark small{margin-top:5px;font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+    nav{display:flex;align-items:center;flex-wrap:wrap;gap:26px}
+    nav a{font-size:.93rem;text-decoration:none;font-weight:700}
+    nav a:not(.button):hover{text-decoration:underline}
+    .button,button{background:var(--rust);color:white;border:1px solid var(--rust);border-radius:0;padding:14px 23px;display:inline-block;text-decoration:none;font:700 .88rem/1.4 'DM Sans',sans-serif;letter-spacing:.055em;text-transform:uppercase;cursor:pointer;transition:background .2s,color .2s}
+    .button:hover,button:hover{background:#90331f;border-color:#90331f}
+    .button.secondary{background:transparent;color:var(--ink);border-color:var(--ink)}
+    .button.secondary:hover{background:var(--ink);color:white}
+    :focus-visible{outline:3px solid #a4593c;outline-offset:4px}
+    h1,h2,h3{margin:0;line-height:1.02;font-family:var(--display);font-weight:700;text-transform:uppercase;letter-spacing:-.015em}
+    h1{font-size:clamp(4.6rem,8.55vw,8.6rem);line-height:.86;letter-spacing:-.028em}
+    h2{font-size:clamp(2.8rem,5vw,5.4rem);line-height:.95}
+    h3{font-size:2rem;line-height:1.02}
+    p{max-width:63ch;margin:16px 0}
+    .eyebrow{font-size:.86rem;text-transform:uppercase;letter-spacing:.12em;font-weight:700;color:var(--muted)}
+    .hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:55px;align-items:center;padding:64px 0}
+    .brand-hero{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(30px,5vw,80px);padding:54px 0 40px;align-items:center}
+    .brand-hero .eyebrow{margin:0 0 26px;color:var(--leaf)}
+    .hero-copy h1 em{color:var(--leaf);font-style:normal}
+    .hero-copy>p:not(.eyebrow){max-width:41ch;font-size:1.15rem;line-height:1.65;margin:27px 0}
+    .actions{display:flex;align-items:center;flex-wrap:wrap;gap:18px;margin-top:27px}
+    .hero-figure{margin:0;position:relative;align-self:stretch;display:flex;flex-direction:column;justify-content:center}
+    .hero-figure img{display:block;width:100%;height:auto;aspect-ratio:1.16;object-fit:cover;object-position:54% 55%;background:var(--sage)}
+    .hero-figure figcaption{display:flex;justify-content:space-between;gap:15px;padding:10px 0;border-bottom:1px solid var(--line);font-size:.83rem;color:var(--muted)}
+    .fact-strip{display:grid;grid-template-columns:repeat(3,1fr);border-block:1px solid var(--line);margin:0 0 12px}
+    .fact{padding:20px 28px 22px 0}
+    .fact+.fact{border-left:1px solid var(--line);padding-left:28px}
+    .fact strong{display:block;font:700 clamp(2rem,3.6vw,3.4rem)/1 var(--display);color:var(--leaf);text-transform:uppercase}
+    .fact span{display:block;font-size:.94rem;color:var(--muted);margin-top:6px}
+    .section{padding:72px 0;border-bottom:1px solid var(--line)}
+    .split{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(28px,6vw,90px);align-items:start}
+    .section-title{display:flex;justify-content:space-between;gap:36px;align-items:end;margin-bottom:30px}
+    .section-title p{max-width:42ch;margin:0;color:var(--muted)}
+    .work-intro{padding-top:12px}
+    .work-intro p{max-width:38ch}
+    .project-preview{min-width:0;margin:0;padding:18px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;background:var(--leaf);border:1px solid var(--leaf);color:#f7f5ef;position:relative}
+    .project-preview legend{padding:5px 10px;margin-left:0;background:var(--paper);color:var(--leaf);border:1px solid var(--line);font-weight:700;font-size:.88rem}
+    .project-preview input[type=radio]{position:absolute;width:1px;height:1px;padding:0;opacity:0}
+    .project-preview>label{cursor:pointer;text-align:center;margin:0;border:1px solid #80a494;padding:10px 4px;font-size:.88rem;font-weight:700}
+    .project-preview input:checked+label{background:var(--paper);border-color:var(--paper);color:var(--ink)}
+    .project-preview input:focus-visible+label{outline:2px solid white;outline-offset:2px}
+    .preview-shell{grid-column:1/-1;background:var(--white);color:var(--ink);overflow:hidden}
+    .preview-bar{display:flex;justify-content:space-between;gap:8px;padding:9px 14px;background:var(--sage);border-bottom:1px solid var(--line);font-size:.8rem;font-weight:700}
+    .preview-pane{display:none;min-height:310px}
+    #step-page:checked~.preview-shell .pane-page,#step-form:checked~.preview-shell .pane-form,#step-done:checked~.preview-shell .pane-done{display:block}
+    .pane-page img{display:block;width:100%;height:190px;object-fit:cover;object-position:58% 45%}
+    .preview-page-copy{padding:15px 20px 20px}
+    .preview-pane h2{font:400 clamp(1.7rem,3.1vw,2.8rem)/1.05 Georgia,serif;letter-spacing:-.035em;text-transform:none}
+    .preview-page-copy p{margin:0 0 5px;font-size:.88rem}
+    .pane-form,.pane-done{padding:27px;background:var(--white)}
+    .pane-form dl{margin:14px 0 0}
+    .pane-form dt{font-size:.9rem;font-weight:700}
+    .pane-form dd{margin:3px 0 10px;border:1px solid var(--line);padding:6px 10px;background:white}
+    .preview-link{grid-column:1/-1;justify-self:start;margin-top:4px;font-size:.95rem;font-weight:700}
+    .package-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--line);margin:26px 0 19px;background:var(--white)}
+    .package-card{padding:30px;display:flex;flex-direction:column}
+    .package-card+.package-card{border-left:1px solid var(--line)}
+    .package-card.featured{background:var(--sage);border-top:5px solid var(--leaf);padding-top:25px}
+    .package-card h3{font-size:2.15rem}
+    .package-card p:not(.price){margin:0 0 14px}
+    .package-card ul{margin:5px 0 26px;padding-left:20px}
+    .package-card li+li{margin-top:9px}
+    .package-card .button{margin-top:auto;align-self:start}
+    .price{font:700 clamp(2.7rem,4vw,4.1rem)/1 var(--display);letter-spacing:-.02em;margin:21px 0 17px;color:var(--leaf)}
+    .price small{font:700 .9rem 'DM Sans',sans-serif;letter-spacing:0}
+    .muted{color:var(--muted)}
+    .service-list{margin:0;padding:0;list-style:none}
+    .service-list li{border-top:1px solid var(--line);padding:20px 0}
+    .service-list li:first-child{border-top:0;padding-top:0}
+    .service-list strong{display:block;margin-bottom:5px;font-size:1.1rem}
+    .launch-section{background:var(--leaf);color:var(--white);padding:45px clamp(22px,4vw,58px);border:0;margin:0}
+    .launch-section h2{color:var(--white)}
+    .steps{margin:0;padding-left:1.5rem}
+    .steps li{padding-left:8px;margin-bottom:15px}
+    .steps li:last-child{margin-bottom:0}
+    .steps li::marker{font-weight:700;color:#c6decc}
+    .faq-section details{border-top:1px solid var(--line);padding:17px 0}
+    .faq-section details:last-child{border-bottom:1px solid var(--line)}
+    .faq-section summary{cursor:pointer;font-weight:700}
+    .faq-section details p{margin-bottom:0;color:var(--muted)}
+    #contact{border-top:0}
+    .form{background:var(--white);border:1px solid var(--line);padding:clamp(20px,3vw,35px)}
+    label{display:block;font-weight:700;margin-bottom:14px}
+    input,textarea,select{display:block;width:100%;font:inherit;padding:12px;background:#fff;border:1px solid #8a9a8f;border-radius:0;margin-top:5px;color:var(--ink)}
+    select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--leaf) 50%),linear-gradient(135deg,var(--leaf) 50%,transparent 50%);background-position:calc(100% - 19px) 50%,calc(100% - 14px) 50%;background-size:5px 5px;background-repeat:no-repeat;padding-right:35px}
+    textarea{resize:vertical}
+    button:disabled{opacity:.65;cursor:not-allowed}
+    footer{padding:24px 0 36px}
+    footer p{font-size:.91rem}
+    footer nav{gap:8px 22px;flex-wrap:wrap}
+    footer nav a{font-weight:400}
+    .policy{min-height:70vh}
+    .policy h1{font-size:clamp(3.1rem,7vw,5.6rem);line-height:1}
+    .policy h2{font-size:2.35rem;margin-top:35px}
+    .hero:not(.brand-hero) h1{font-size:clamp(3.5rem,6.6vw,6rem);line-height:.95}
+    .demo-surface{background:var(--sage)}
+    .demo-summary{margin-top:20px}
+    .trap{position:absolute;left:-10000px}
+    @media(max-width:1020px){header,main,footer{width:calc(100% - 64px)}nav{gap:18px}.brand-hero h1{font-size:clamp(4.2rem,8.6vw,7rem)}.package-card{padding:22px}.package-card.featured{padding-top:17px}.package-card .button{font-size:.82rem;padding:13px 15px}}
+    @media(max-width:780px){header,main,footer{width:calc(100% - 40px)}header{flex-wrap:wrap;gap:15px;padding:15px 0}nav{gap:14px}.brand-hero,.hero,.split{grid-template-columns:1fr;gap:27px}.brand-hero{padding:42px 0 25px}.hero-copy>p:not(.eyebrow){margin:20px 0}.hero-copy h1{font-size:clamp(4.15rem,12vw,7rem)}.hero-figure img{aspect-ratio:1.4}.section{padding:48px 0}.launch-section{padding:30px 22px}.section-title{display:block}.section-title p{margin-top:16px}.package-grid{grid-template-columns:1fr}.package-card+.package-card{border-left:0;border-top:1px solid var(--line)}.package-card.featured{border-top:5px solid var(--leaf);padding-top:22px}.package-card{padding:24px}.fact{padding:15px 13px 16px 0}.fact+.fact{padding-left:13px}.fact strong{font-size:clamp(1.7rem,4.2vw,2.6rem)}.fact span{font-size:.83rem;line-height:1.35}.work-intro{padding:0}}
+    @media(max-width:460px){header{align-items:flex-start}header nav{width:100%;justify-content:space-between;gap:8px}.nav-work{display:none}.brand img{width:38px;height:38px}.wordmark strong{font-size:1.8rem}header .button{padding:10px 11px;letter-spacing:0;font-size:.81rem}.hero-copy h1{font-size:clamp(3.75rem,13vw,5.5rem)}.hero-figure figcaption{font-size:.75rem}.actions{gap:13px}.actions .button{padding:12px 15px}.project-preview{padding:12px}.project-preview>label{font-size:.78rem;padding:10px 2px}.preview-bar{font-size:.72rem}.pane-page img{height:165px}.preview-pane{min-height:285px}.fact strong{font-size:1.7rem}.fact span{font-size:.8rem}.fact+.fact{padding-left:9px}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+  /* motion */</style>
+</head>
+<body>
+<header>
+  <a class="brand" href="/" aria-label="Arvista Web Studio home">
+    <img src="/brand/mark.png" alt="" width="47" height="47">
+    <span class="wordmark"><strong>Arvista</strong><small>Web Studio</small></span>
+  </a>
+  <nav aria-label="Main navigation"><a class="nav-work" href="/#work">Our work</a><a href="/#package">Packages</a><a href="/#services">Services</a><a class="button" href="/#contact">Discuss a project</a></nav>
+</header>
+<main>
+  <section class="hero brand-hero" aria-labelledby="home-title">
+    <div class="hero-copy">
+      <p class="eyebrow">Independent web studio</p>
+      <h1 id="home-title"><span>Good design.</span><span><em>Real work.</em></span></h1>
+      <p>We design and build websites for service businesses and agencies, with quote forms and booking flows that fit how your team works.</p>
+      <div class="actions"><a class="button" href="#contact">Start a project</a><a class="button secondary" href="#package">View packages</a></div>
+    </div>
+    <figure class="hero-figure">
+      <div class="frame"><img src="/brand/studio.webp" alt="Illustrative creative workspace with an architecture website displayed on a desktop monitor" width="1200" height="900" fetchpriority="high"></div>
+      <figcaption><span>Web design &amp; development</span><span>Studio concept</span><button type="button" class="motion-toggle" hidden>Pause motion</button></figcaption>
+    </figure>
+  </section>
+  <div class="fact-strip" aria-label="Project overview">
+    <div class="fact"><strong aria-label="From $750">From $<b data-count="750" style="display:inline-block;min-width:3ch;font:inherit;font-variant-numeric:tabular-nums">750</b></strong><span>One-time project fees in USD</span></div>
+    <div class="fact"><strong aria-label="7 business days"><b data-count="7" style="display:inline-block;min-width:1ch;font:inherit;font-variant-numeric:tabular-nums">7</b> business days</strong><span>Custom Launch target</span></div>
+    <div class="fact"><strong>Source files</strong><span>Included in your handover</span></div>
+  </div>
+  <section class="section split" id="work" aria-labelledby="work-title">
+    <div class="work-intro">
+      <p class="eyebrow">Concept project · Willow Dog Training</p>
+      <h2 id="work-title">From a first impression to an enquiry.</h2>
+      <p>A website needs to do more than look good. Explore a fictional service business and see how its visitors move from discovering an offer to requesting a consultation.</p>
+      <a href="/demo" class="button secondary">Try the interactive demo</a>
+    </div>
+    <fieldset class="project-preview">
+      <legend>Explore a sample project</legend>
+      <input type="radio" name="preview-step" id="step-page" checked>
+      <label for="step-page">Service page</label>
+      <input type="radio" name="preview-step" id="step-form">
+      <label for="step-form">Quote form</label>
+      <input type="radio" name="preview-step" id="step-done">
+      <label for="step-done">Confirmation</label>
+      <div class="preview-shell">
+        <div class="preview-bar"><span>Willow Dog Training</span><span>Concept demo</span></div>
+        <div class="preview-pane pane-page">
+          <img src="/brand/willow.webp" alt="An attentive dog sitting in a leafy garden" width="720" height="480" loading="lazy">
+          <div class="preview-page-copy"><p>Private dog training</p><h2>Better walks start here.</h2></div>
+        </div>
+        <div class="preview-pane pane-form">
+          <p class="eyebrow">Consultation request</p>
+          <h2>Tell us what you need.</h2>
+          <dl><dt>Training service</dt><dd>Leash skills</dd><dt>Preferred time</dt><dd>Weekend appointment</dd></dl>
+        </div>
+        <div class="preview-pane pane-done">
+          <p class="eyebrow">Sample confirmation</p>
+          <h2>Request received.</h2>
+          <p>The customer sees a clear next step, and your team gets the details it needs to follow up.</p>
+        </div>
+      </div>
+      <a class="preview-link" href="/demo">Try the complete demo</a>
+    </fieldset>
+  </section>
+  <section class="section" id="package">
+    <div class="section-title"><h2>Choose your<br>website package.</h2><p>One-time project fees in USD. We confirm the scope and price in writing before kickoff.</p></div>
+    <div class="package-grid">
+      <article class="package-card">
+        <h3>Agency Build</h3>
+        <p class="price">$750 <small>USD</small></p>
+        <p>For an agency with a design and copy ready to go.</p>
+        <ul><li>One responsive page using your approved design</li><li>One form routed to an agreed inbox</li><li>One revision and a white-label handover</li></ul>
+        <a class="button" href="#contact" data-package="Agency Build">Send an agency brief</a>
+      </article>
+      <article class="package-card featured">
+        <h3>Custom Launch</h3>
+        <p class="price">$1,250 <small>USD</small></p>
+        <p>For a business launching a service or campaign.</p>
+        <ul><li>Custom design and build for one page</li><li>Quote form with validation, inbox delivery and a confirmation</li><li>One revision, source code and handover notes</li><li>Target of seven business days from deposit and materials</li></ul>
+        <a class="button" href="#contact" data-package="Custom Launch">Request a launch quote</a>
+      </article>
+      <article class="package-card">
+        <h3>Business Website</h3>
+        <p class="price"><small>From</small> $2,500 <small>USD</small></p>
+        <p>For a business with several services or audiences.</p>
+        <ul><li>Up to five pages with a shared visual design</li><li>One quote or booking workflow, including an agreed inbox or existing scheduler</li><li>Two revision rounds, domain setup assistance and handover</li></ul>
+        <a class="button" href="#contact" data-package="Business Website">Get a project quote</a>
+      </article>
+    </div>
+    <p class="muted">Custom Launch is $625 after scope approval and $625 before launch. Other payment milestones are confirmed in the quote. The quote lists any separate domain, hosting and software costs.</p>
+  </section>
+  <section class="section split" id="services">
+    <div><p class="eyebrow">Capabilities</p><h2>Built around<br>your business.</h2></div>
+    <ul class="service-list">
+      <li><strong>Design and development</strong> A mobile-first layout using your brand, with page titles, descriptions and a tested customer path.</li>
+      <li><strong>Forms and booking</strong> Server-side intake or an existing scheduler, with clear validation, confirmation and routing to your team.</li>
+      <li><strong>Preview, launch and handover</strong> Review a private build, test your form, then receive your project files and setup notes.</li>
+      <li><strong>Optional integrations</strong> CMS, CRM, databases, dashboards, payments and ongoing maintenance can be scoped separately.</li>
+    </ul>
+  </section>
+  <section class="section split launch-section" id="process">
+    <div><h2>From brief<br>to launch.</h2></div>
+    <ol class="steps">
+      <li>Share your current site, project goal and target date.</li>
+      <li>Approve a written scope and deposit invoice.</li>
+      <li>Review the preview, then approve the launch and handover.</li>
+    </ol>
+  </section>
+  <section class="section split faq-section" aria-labelledby="questions-title">
+    <div><h2 id="questions-title">Before you start</h2></div>
+    <div>
+      <details><summary>Can you work with our existing website?</summary><p>Yes, if the platform supports the design and workflow you need. Tell us what you use today and we’ll check compatibility before you approve the quote.</p></details>
+      <details><summary>Can you connect our booking tool or CRM?</summary><p>We can scope an existing scheduler, CRM or shared inbox. The quote identifies the destination, the information sent, and any third-party costs.</p></details>
+      <details><summary>What do we receive at handover?</summary><p>You receive the agreed project files and setup notes. We confirm any hosting, platform access and maintenance arrangements in your quote.</p></details>
+    </div>
+  </section>
+  <section class="section split" id="contact">
+    <div>
+      <h2>Tell us what you need.</h2>
+      <p>Share your website if you have one, what you sell, and how customers contact you today.</p>
+      <p><a href="mailto:arvista.official@gmail.com?subject=Arvista%20project%20call&amp;body=Hi%20Arvista%2C%20I%27d%20like%20to%20arrange%20a%20Google%20Meet%20call.%0A%0AMy%20time%20zone%20and%20two%20available%20times%3A%20">Request a Google Meet call</a></p>
+      <p><a href="mailto:arvista.official@gmail.com">arvista.official@gmail.com</a></p>
+    </div>
+    <form class="form" id="lead" action="/api/leads" method="post">
+      <label>Your name<input name="name" autocomplete="name" required maxlength="100"></label>
+      <label>Work email<input name="email" type="email" autocomplete="email" required maxlength="254"></label>
+      <label>Business name<input name="company" autocomplete="organization" required maxlength="140"></label>
+      <label>Package of interest<select name="package">
+        <option value="">Help me choose</option>
+        <option>Agency Build</option>
+        <option>Custom Launch</option>
+        <option>Business Website</option>
+      </select></label>
+      <label>Project details<textarea name="brief" required maxlength="1500" rows="4" placeholder="What should we build? Add your site URL and target date if you have them."></textarea></label>
+      <label class="trap" aria-hidden="true">Leave blank<input name="nickname" tabindex="-1" autocomplete="off"></label>
+      <p class="muted">We use these details to reply about your project. Please share business information only. See our <a href="/privacy">privacy policy</a>.</p>
+      <button type="submit">Send project details</button>
+      <p id="status" role="status" hidden></p>
+    </form>
+  </section>
+</main>
+<footer>
+  <p>Arvista Web Studio · ARVISTANOVA PRIVATE LIMITED · India</p>
+  <nav aria-label="Company policies"><a href="/contact">Contact</a><a href="/terms">Service terms</a><a href="/privacy">Privacy</a><a href="/refunds">Cancellation and refunds</a><a href="/delivery">Digital delivery</a></nav>
+</footer>
+<script>
+/* motion-js */
+const form = document.getElementById('lead');
+const status = document.getElementById('status');
+const button = form.querySelector('button');
+for (const link of document.querySelectorAll('[data-package]')) {
+  link.addEventListener('click', () => {
+    form.elements.namedItem('package').value = link.dataset.package;
+  });
+}
+form.addEventListener('submit', async (event) => {
+  event.preventDefault();
+  button.disabled = true;
+  status.hidden = false;
+  status.textContent = 'Sending…';
+  try {
+    const response = await fetch(form.action, {method:'POST',body:new URLSearchParams(new FormData(form))});
+    if (!response.ok) throw new Error('Submit failed');
+    const data = await response.json();
+    status.textContent = 'Received. Your enquiry reference is ' + data.id + '.';
+    form.reset();
+  } catch {
+    status.textContent = 'We couldn’t submit your enquiry. Please email us using the address next to the form.';
+  } finally {
+    button.disabled = false;
+  }
+});
+</script>
+</body>
+</html>
