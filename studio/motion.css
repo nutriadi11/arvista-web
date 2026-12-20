@@ -56,3 +56,29 @@ button[hidden]{display:none}
  @keyframes pan{from{transform:scale(1.08) translateY(-3%)}to{transform:scale(1.08) translateY(3%)}}
  }
 }
+
+.travel{align-items:center}
+.travel h2{font-size:clamp(3.25rem,6.6vw,6.5rem);line-height:.89}
+.travel .eyebrow{color:var(--rust);margin:0 0 22px}
+.travel .button{margin-top:10px}
+.travel .button span{display:inline-block;margin-left:10px}
+.journey{position:relative;--ridge:#ce704e;--hill:#795553;background:#102526}
+.journey.night{--ridge:#465e82;--hill:#293d5c}
+.journey svg{display:block;width:100%;overflow:hidden}
+.journey .after-dark{opacity:0}
+.night .after-dark{opacity:1}
+.trip-tools{position:absolute;top:5%;left:4%;right:4%;display:flex;align-items:center;justify-content:space-between;font-size:clamp(.68rem,1vw,.84rem);font-weight:700;letter-spacing:.09em;text-transform:uppercase}
+.night .trip-tools{color:white}
+.trip-tools button{background:var(--paper);border:none;color:var(--ink);padding:10px 14px;border-radius:25px;font-size:.7rem}
+.trip-tools button:before{content:'☾';margin-right:6px;font-size:1rem;line-height:1}
+.night button:before{content:'☀'}
+@media(prefers-reduced-motion:no-preference){
+ .journey svg *{transition:opacity .65s,fill .65s}
+ .journey.running .lane{animation:drive .65s linear 5}
+ .journey.running .ride{animation:cruise 3.25s ease-out}
+ .travel .button span{transition:transform .25s}
+ .travel .button:hover span{transform:translate(3px,-3px)}
+ @keyframes drive{to{transform:translateX(-156px)}}
+ @keyframes cruise{from{transform:translateX(-130px)}65%{transform:translateX(10px)}to{transform:none}}
+}
+@media(max-width:380px){header nav .button{width:100%;text-align:center}.trip-tools button{padding:7px 10px;font-size:.61rem}}

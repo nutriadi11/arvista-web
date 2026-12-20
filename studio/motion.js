@@ -49,3 +49,29 @@
  reduced.onchange=()=>{reset();for(const a of active)a.cancel()};
  document.addEventListener('focusin',e=>{for(const a of active)if(a.effect.target.contains(e.target))a.cancel()});
 })();
+
+(() => {
+ const scene = document.querySelector('.journey');
+ if (!scene) return;
+ const switcher = scene.querySelector('button');
+ switcher.hidden = false;
+ function play() {
+   scene.classList.add('running');
+ }
+ scene.addEventListener('animationend', event => {
+   if (event.animationName === 'cruise') scene.classList.remove('running');
+ });
+ switcher.onclick = () => {
+   const night = scene.classList.toggle('night');
+   switcher.setAttribute('aria-pressed', String(night));
+   play();
+ };
+ if ('IntersectionObserver' in window) {
+   const observer = new IntersectionObserver(([entry]) => {
+     if (!entry.isIntersecting) return;
+     observer.disconnect();
+     play();
+   }, { threshold: .4 });
+   observer.observe(scene);
+ }
+})();
