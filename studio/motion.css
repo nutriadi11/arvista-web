@@ -227,3 +227,49 @@ header nav a:not(.button):hover{text-decoration:none}
  .text-link:is(:hover,:focus-visible) span{transform:translateY(3px)}
  .brand-hero .eyebrow:before{transform-origin:left;animation:draw .8s var(--ease)}
 }
+
+/* Film-inspired treatments stay inside the studio photograph. */
+.hero-figure{
+ --grade:saturate(1.16) contrast(1.12) brightness(1.03);
+ --shadows:#073b36;
+ --highlights:#ffb76a;
+}
+.studio-scene{isolation:isolate}
+.studio-scene img{filter:var(--grade)}
+.studio-scene:before,.studio-scene:after{
+ content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+}
+.studio-scene:before{background:var(--shadows);mix-blend-mode:screen;opacity:.42}
+.studio-scene:after{background:var(--highlights);mask-image:linear-gradient(145deg,black,transparent 76%);mix-blend-mode:soft-light;opacity:.72}
+.draft{z-index:2}
+.grades{display:none}
+@supports selector(:has(*)){
+ .hero-figure:has([value=tide]:checked){
+   --grade:saturate(.72) hue-rotate(12deg) contrast(1.18) brightness(.91);
+   --shadows:#034466;--highlights:#89e6f8;
+ }
+ .hero-figure:has([value=silver]:checked){
+   --grade:grayscale(1) contrast(1.2) brightness(1.04);
+   --shadows:#252525;--highlights:#e9e9e9;
+ }
+ .grades{display:flex;gap:6px;padding:12px 0 0;border:none;margin:0;min-width:0}
+ .grades legend,.grades input{position:absolute;width:1px;height:1px;clip-path:inset(50%);margin:0;padding:0;border:0;overflow:hidden;white-space:nowrap}
+ .grades label{position:relative;flex:1;cursor:pointer;margin:0}
+ .grades span{display:flex;align-items:center;justify-content:center;gap:8px;color:var(--muted);font-size:.8rem;min-height:44px;border:1px solid var(--line);border-radius:5px}
+ .grades span:before{content:"";width:26px;height:17px;border-radius:3px;background:linear-gradient(115deg,#10392e 0 32%,#bb6336 33% 66%,#ffda99 67%)}
+ [value=tide]+span:before{background:linear-gradient(115deg,#092840 0 32%,#307389 33% 66%,#ace5df 67%)}
+ [value=silver]+span:before{background:linear-gradient(115deg,#202224 0 32%,#838585 33% 66%,#e1e0db 67%)}
+ .grades label:hover span{border-color:var(--leaf)}
+ .grades input:checked+span{background:var(--ink);color:white;border-color:var(--ink)}
+ .grades input:focus-visible+span{outline:3px solid var(--rust);outline-offset:2px}
+}
+@media(max-width:380px){
+ .grades span{font-size:.74rem;gap:5px}
+ .grades span:before{width:20px;height:15px}
+}
+@media(prefers-reduced-motion:no-preference){
+ .studio-scene img{transition:filter .6s ease}
+ .studio-scene:before,.studio-scene:after,.grades span{transition:background-color .35s,color .25s,border-color .25s}
+ .grades span:before{transition:transform .3s var(--ease)}
+ .grades label:hover span:before{transform:scale(1.1)}
+}
